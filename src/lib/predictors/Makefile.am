@@ -27,7 +27,6 @@ PREDICTORS = \
 	libpredictor.la \
 	libDummyPredictor.la \
 	libDictionaryPredictor.la \
-	libHunspellPredictor.la \
 	libAbbreviationExpansionPredictor.la \
 	libRecencyPredictor.la \
 	libDejavuPredictor.la \
@@ -44,6 +43,11 @@ endif
 if USE_MARISA
 PREDICTORS += \
 	libSmoothedNgramTriePredictor.la
+endif
+
+if USE_HUNSPELL
+PREDICTORS += \
+	libHunspellPredictor.la
 endif
 
 noinst_LTLIBRARIES = \
