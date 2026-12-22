@@ -226,7 +226,19 @@ AM_CONDITIONAL([USE_MARISA], [test "x$use_marisa" = "xyes"])
 dnl ==================
 dnl Checks for HUNSPELL
 dnl ==================
-PKG_CHECK_MODULES([HUNSPELL], [hunspell >= 1.5.1])
+AC_ARG_ENABLE([hunspell],
+        AS_HELP_STRING([--disable-hunspell],[disable use of hunspell (default: enabled)]),
+        [enable_hunspell=$enableval],
+        [enable_hunspell=yes])
+if test "x$enable_hunspell" = "xyes"
+then
+    use_hunspell=yes
+    AC_DEFINE([USE_HUNSPELL], [1], [Define to 1 if you want to use hunspell])
+    PKG_CHECK_MODULES([HUNSPELL], [hunspell >= 1.5.1])
+else
+    use_hunspell=no
+fi
+AM_CONDITIONAL([USE_HUNSPELL], [test "x$use_hunspell" = "xyes"])
 
 
 dnl ==================
@@ -656,6 +668,7 @@ AC_MSG_RESULT([
 
     Smoothed n-gram with SQLite:. ${use_sqlite}
     Smoothed n-gram with MARISA:. ${use_marisa}
+    Hunspell: ................... ${use_hunspell}
     Recency promotion: .......... yes
     Abbreviation expansion: ..... yes
     Dictionary: ................. yes

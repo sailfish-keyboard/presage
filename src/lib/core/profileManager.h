@@ -26,7 +26,6 @@
 #define PRESAGE_PROFILEMANAGER
 
 #include "profile.h"
-#include "defaultProfile.h"
 #include "combiner.h"
 #include "logger.h"
 #include "dispatcher.h"
@@ -61,6 +60,7 @@ public:
     
     static const char* LOGGER;
     static const char* AUTOPERSIST;
+    static const char* DEFAULT_PROFILE_FILENAME;
 
 private:
     void init_profiles (const std::string& profilename);

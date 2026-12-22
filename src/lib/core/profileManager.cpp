@@ -46,6 +46,7 @@
 
 const char* ProfileManager::LOGGER = "Presage.ProfileManager.LOGGER";
 const char* ProfileManager::AUTOPERSIST = "Presage.ProfileManager.AUTOPERSIST";
+const char* ProfileManager::DEFAULT_PROFILE_FILENAME = "presage.xml";
 
 /** Constructor.
  *
@@ -114,11 +115,11 @@ void ProfileManager::init_profiles (const std::string& profilename)
 {
     std::list<std::string> profiles;
     // system etc directory
-    profiles.push_back (get_system_etc_dir() + '/' + DefaultProfile::DEFAULT_PROFILE_FILENAME);
+    profiles.push_back (get_system_etc_dir() + '/' + ProfileManager::DEFAULT_PROFILE_FILENAME);
     // installation config directory
-    profiles.push_back (static_cast<std::string>(sysconfdir) + '/' + DefaultProfile::DEFAULT_PROFILE_FILENAME);
+    profiles.push_back (static_cast<std::string>(sysconfdir) + '/' + ProfileManager::DEFAULT_PROFILE_FILENAME);
     // home dir dotfile
-    profiles.push_back (get_user_home_dir() + "/.presage/" + DefaultProfile::DEFAULT_PROFILE_FILENAME);
+    profiles.push_back (get_user_home_dir() + "/.presage/" + ProfileManager::DEFAULT_PROFILE_FILENAME);
     // user specified profile (if any)
     if (! profilename.empty()) {
         profiles.push_back(profilename);
